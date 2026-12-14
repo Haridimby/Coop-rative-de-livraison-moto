@@ -38,3 +38,33 @@ CREATE TABLE distance_tournees (
 
     UNIQUE (depot_depart, zone_livraison)
 );
+
+-- =====================================================
+--  TABLE DES TOURNEES
+-- =====================================================
+
+CREATE TABLE tournees (
+    id_tournees INT PRIMARY KEY AUTO_INCREMENT,
+    id_livreur INT NOT NULL,
+    id_moto INT NOT NULL,
+    id_distance_tournees INT NOT NULL,
+
+    debut_date DATETIME NOT NULL,
+    fin_date DATETIME NOT NULL,
+
+    recette_livraison DECIMAL(10,2) NOT NULL DEFAULT 0,
+    montant_carburant DECIMAL(10,2) NOT NULL DEFAULT 0,
+
+    CHECK (fin_date > debut_date),
+    CHECK (recette_livraison >= 0),
+    CHECK (montant_carburant >= 0),
+
+    FOREIGN KEY (id_livreur)
+        REFERENCES livreurs(id_livreur),
+
+    FOREIGN KEY (id_moto)
+        REFERENCES motos(id_moto),
+
+    FOREIGN KEY (id_distance_tournees)
+        REFERENCES distance_tournees(id_distance_tournees)
+);
