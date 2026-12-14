@@ -30,8 +30,8 @@
 | Partie | Progression (cases cochées / total) |
 |---|---|
 | 0. Préparation | 6/ 6 |
-| 1. Conception de la base | / 8 |
-| 2. Jeu de données de test | / 6 |
+| 1. Conception de la base | 8/ 8 |
+| 2. Jeu de données de test | 6/ 6 |
 | 3. Saisie des tournées | / 5 |
 | 4. Requêtes : bénéfices et rentabilité | / 6 |
 | 5. Pannes et disponibilité | / 5 |
@@ -75,8 +75,8 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [x] | Au moins 4 motos et 4 livreur | ETU004957| fait | |
 | [x] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances | ETU004957|  fait | |
 | [x] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour |ETU004957 |  fait | |
-| [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | | À faire | |
-| [ ] | Pannes insérées, dont une qui chevauche deux mois | | À faire | |
+| [x] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |ETU004957 | En cours  | |
+| [x] | Pannes insérées, dont une qui chevauche deux mois |ETU004957 |  fait | |
 
 ## 3. Saisie des tournées
 
