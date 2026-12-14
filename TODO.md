@@ -15,8 +15,8 @@
 
 | Champ | Valeur |
 |---|---|
-| Étudiant 1 : nom, prénom |RAKOTOMALALA  |
-| Étudiant 1 : numéro étudiant |Haridimby Fortunat |
+| Étudiant 1 : nom, prénom |RAKOTOMALALA Haridimby Fortunat |
+| Étudiant 1 : numéro étudiant | ETU004910 |
 | Étudiant 1 : user Git | Haridimby|
 | Étudiant 2 : nom, prénom | ANDRIANIRINA Mikajy Valiiniavo |
 | Étudiant 2 : numéro étudiant | ETU004910 |
