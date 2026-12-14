@@ -16,7 +16,7 @@
 | Champ | Valeur |
 |---|---|
 | Étudiant 1 : nom, prénom |RAKOTOMALALA Haridimby Fortunat |
-| Étudiant 1 : numéro étudiant | ETU004910 |
+| Étudiant 1 : numéro étudiant | ETU004957 |
 | Étudiant 1 : user Git | Haridimby|
 | Étudiant 2 : nom, prénom | ANDRIANIRINA Mikajy Valiiniavo |
 | Étudiant 2 : numéro étudiant | ETU004910 |
@@ -57,7 +57,7 @@
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
 | [X] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | ETU004957| fait |les reponses sont dans le todoList.md |
-| [ ] | Modèle conceptuel de données (MCD) dessiné | | À faire | |
+| [x] | Modèle conceptuel de données (MCD) dessiné |ETU004957 | fait |nom de l image Diagramme_des_Livraison_et_Pannes.png |
 | [ ] | Modèle logique de données (MLD) rédigé | | À faire | |
 | [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | | À faire | |
 | [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | À faire | |
