@@ -68,3 +68,19 @@ CREATE TABLE tournees (
     FOREIGN KEY (id_distance_tournees)
         REFERENCES distance_tournees(id_distance_tournees)
 );
+
+-- =====================================================
+--  HISTORIQUE DES PANNES
+-- =====================================================
+
+CREATE TABLE historique_panne_moto (
+    id_panne_moto INT PRIMARY KEY AUTO_INCREMENT,
+    id_moto INT NOT NULL,
+    debut_date DATETIME NOT NULL,
+    fin_date DATETIME,
+
+    CHECK (fin_date IS NULL OR fin_date > debut_date),
+
+    FOREIGN KEY (id_moto)
+        REFERENCES motos(id_moto)
+);
