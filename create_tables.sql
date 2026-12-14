@@ -84,3 +84,42 @@ CREATE TABLE historique_panne_moto (
     FOREIGN KEY (id_moto)
         REFERENCES motos(id_moto)
 );
+
+
+-- =====================================================
+--  PARAMETRES DE SALAIRE HISTORISES
+-- =====================================================
+
+CREATE TABLE parametre_salaire (
+    id_parametre INT PRIMARY KEY AUTO_INCREMENT,
+    seuil_minimum DECIMAL(10,2) NOT NULL,
+    taux_inferieur DECIMAL(5,2) NOT NULL DEFAULT 8,
+    taux_superieur DECIMAL(5,2) NOT NULL DEFAULT 25,
+    date_application DATE NOT NULL,
+
+    CHECK (seuil_minimum >= 0),
+    CHECK (taux_inferieur >= 0 AND taux_inferieur <= 100),
+    CHECK (taux_superieur >= 0 AND taux_superieur <= 100),
+
+    UNIQUE (date_application)
+);
+
+-- =====================================================
+-- SALAIRE JOURNALIER
+-- =====================================================
+
+CREATE TABLE salaire (
+    id_salaire INT PRIMARY KEY AUTO_INCREMENT,
+    id_livreur INT NOT NULL,
+    salaire_date DATE NOT NULL,
+
+    montant_versement DECIMAL(10,2) NOT NULL,
+    seuil_applique DECIMAL(10,2) NOT NULL,
+    taux_applique DECIMAL(5,2) NOT NULL,
+    salaire DECIMAL(10,2) NOT NULL,
+
+    UNIQUE (id_livreur, salaire_date),
+
+    FOREIGN KEY (id_livreur)
+        REFERENCES livreurs(id_livreur)
+);
