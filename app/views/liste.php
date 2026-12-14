@@ -1,5 +1,7 @@
 <?php ob_start(); ?>
 
+<p><a href="/tournee/nouvelle">Saisir une tournée</a></p>
+
 <form action="/liste" method="post">
   <label for="">Nom :</label>
   <input type="text" name="nom" id=""><br>
