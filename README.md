@@ -3,9 +3,9 @@ examen du decembre S3
 
 ## Enregistrement des tournées
 
-La saisie des tournées utilise MySQL, séparément de la base SQLite de démonstration des étudiants.
-Créez la base et ses tables avec `create_tables.sql`, puis ajoutez des livreurs, des motos et des
-distances dans les tables de référence avant d'utiliser le formulaire.
+La saisie des tournées utilise MySQL. Créez la base et ses tables avec `create_tables.sql`, puis
+ajoutez des livreurs, des motos et des distances dans les tables de référence avant d'utiliser le
+formulaire.
 
 Configurez la connexion MySQL dans l'environnement avant de démarrer PHP :
 

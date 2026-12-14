@@ -8,7 +8,6 @@ $databaseError ??= null;
 $success ??= null;
 ob_start();
 ?>
-<p><a href="/">&larr; Retour à la liste</a></p>
 <h1>Saisir une tournée</h1>
 <?php if (!empty($success)): ?>
   <p role="status"><?= htmlspecialchars($success, ENT_QUOTES, 'UTF-8') ?></p>
