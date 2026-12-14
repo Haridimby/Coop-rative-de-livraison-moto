@@ -15,4 +15,5 @@ Flight::group('', function () {
     Flight::route('GET /etudiant/@id:[0-9]+',   [EtudiantController::class, 'show']);
     Flight::route('POST /liste',                      [EtudiantController::class, 'inserer']);
     Flight::route('GET /tournee/nouvelle', [TourneeController::class, 'create']);
+    Flight::route('POST /tournee/nouvelle', [TourneeController::class, 'store']);
 }, [new AuthMiddleware()]);
