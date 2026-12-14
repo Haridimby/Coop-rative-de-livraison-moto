@@ -26,3 +26,15 @@ CREATE TABLE livreurs (
     nom_livreur VARCHAR(30) NOT NULL
 );
 
+-- =====================================================
+--  DISTANCE DEPOT / ZONE
+-- =====================================================
+
+CREATE TABLE distance_tournees (
+    id_distance_tournees INT PRIMARY KEY AUTO_INCREMENT,
+    depot_depart VARCHAR(30) NOT NULL,
+    zone_livraison VARCHAR(30) NOT NULL,
+    distance DECIMAL(10,2) NOT NULL CHECK (distance >= 0),
+
+    UNIQUE (depot_depart, zone_livraison)
+);
