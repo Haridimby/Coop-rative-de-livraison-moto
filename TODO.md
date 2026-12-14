@@ -58,7 +58,7 @@
 |---|---|---|---|---|
 | [X] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | ETU004957| fait |les reponses sont dans le todoList.md |
 | [x] | Modèle conceptuel de données (MCD) dessiné |ETU004957 | fait |nom de l image Diagramme_des_Livraison_et_Pannes.png |
-| [ ] | Modèle logique de données (MLD) rédigé | | À faire | |
+| [x] | Modèle logique de données (MLD) rédigé |ETU004957| FAIT |REponse dans todolist.md |
 | [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | | À faire | |
 | [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | À faire | |
 | [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | À faire | |
