@@ -21,15 +21,15 @@
 | Étudiant 2 : nom, prénom | |
 | Étudiant 2 : numéro étudiant | |
 | Étudiant 2 : user Git | |
-| SGBD choisi (MySQL ou PostgreSQL) | |
-| Lien du dépôt Git | |
-| Date de dernière mise à jour | |
+| SGBD choisi (MySQL ou PostgreSQL) | MySQL|
+| Lien du dépôt Git |https://github.com/Haridimby/Coop-rative-de-livraison-moto.git |
+| Date de dernière mise à jour | 14/12/2026|
 
 ## Avancement global
 
 | Partie | Progression (cases cochées / total) |
 |---|---|
-| 0. Préparation | / 6 |
+| 0. Préparation | 1/ 6 |
 | 1. Conception de la base | / 8 |
 | 2. Jeu de données de test | / 6 |
 | 3. Saisie des tournées | / 5 |
@@ -45,7 +45,7 @@
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Dépôt Git créé et partagé avec l'enseignant | | À faire | |
+| [x] | Dépôt Git créé et partagé avec l'enseignant |haidimby Fortunat | fait |desole pour le petit retard au commencement du projet car il a pris un peu de temps pour le creer |
 | [ ] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | | À faire | |
 | [ ] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | | À faire | |
 | [ ] | Connexion à la base configurée et testée | | À faire | |
