@@ -15,8 +15,8 @@
 
 | Champ | Valeur |
 |---|---|
-| Étudiant 1 : nom, prénom |RAKOTOMALALA  |
-| Étudiant 1 : numéro étudiant |Haridimby Fortunat |
+| Étudiant 1 : nom, prénom |RAKOTOMALALA Haridimby Fortunat  |
+| Étudiant 1 : numéro étudiant |ETU004957 |
 | Étudiant 1 : user Git | Haridimby|
 | Étudiant 2 : nom, prénom | |
 | Étudiant 2 : numéro étudiant | |
@@ -45,7 +45,7 @@
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [x] | Dépôt Git créé et partagé avec l'enseignant |haidimby Fortunat | fait |desole pour le petit retard au commencement du projet car il a pris un peu de temps pour le creer |
+| [x] | Dépôt Git créé et partagé avec l'enseignant |ETU004957 | fait |desole pour le petit retard au commencement du projet car il a pris un peu de temps pour le creer |
 | [ ] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | | À faire | |
 | [ ] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | | À faire | |
 | [ ] | Connexion à la base configurée et testée | | À faire | |
