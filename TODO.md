@@ -48,9 +48,9 @@
 | [x] | Dépôt Git créé et partagé avec l'enseignant |ETU004957 | fait |desole pour le petit retard au commencement du projet car il a pris un peu de temps pour le creer |
 | [X] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée |ETU004957 | fait | |
 | [X] | Structure MVC en place (`controllers`, `models`, `views`, `config`) |ETU004957 | fait | |
-| [ ] | Connexion à la base configurée et testée | | À faire | |
-| [ ] | Répartition des tâches entre les deux membres du binôme | | À faire | |
-| [ ] | Lecture complète du sujet et liste des questions au besoin | | À faire | |
+| [X] | Connexion à la base configurée et testée |ETU004910| Fait | |
+| [X] | Répartition des tâches entre les deux membres du binôme | | Fait | |
+| [X] | Lecture complète du sujet et liste des questions au besoin | | Fait | |
 
 ## 1. Conception de la base de données
 
