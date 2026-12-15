@@ -47,3 +47,22 @@ FROM
 ORDER BY
     jour,
     m.num_moto;
+
+-- ==========================================
+-- == 1.c Colonne « montant carburant » ==
+-- ==========================================
+SELECT
+    DATE(t.debut_date) AS jour,
+    m.num_moto,
+    l.nom_livreur,
+    dt.distance * 2 AS kilometre_effectue,
+    t.recette_livraison,
+    t.montant_carburant
+FROM
+    motos m
+    JOIN tournees t ON m.id_moto = t.id_moto
+    JOIN livreurs l ON t.id_livreur = l.id_livreur
+    JOIN distance_tournees dt ON t.id_distance_tournees = dt.id_distance_tournees
+ORDER BY
+    jour,
+    m.num_moto;
