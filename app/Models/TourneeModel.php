@@ -18,7 +18,14 @@ class TourneeModel
                 ->query('SELECT id_moto, num_moto FROM motos ORDER BY num_moto')
                 ->fetchAll(),
             'distances' => $this->db
-                ->query('SELECT id_distance_tournees, depot_depart, zone_livraison, distance FROM distance_tournees ORDER BY depot_depart, zone_livraison')
+                ->query(
+                    'SELECT dt.id_distance_tournees, d.nom_depot AS depot_depart,
+                        z.nom_zone_livraison AS zone_livraison, dt.distance
+                    FROM distance_tournees dt
+                    INNER JOIN depots d ON d.id_depot = dt.id_depot
+                    INNER JOIN zones_livraison z ON z.id_zone_livraison = dt.id_zone_livraison
+                    ORDER BY d.nom_depot, z.nom_zone_livraison'
+                )
                 ->fetchAll(),
         ];
     }

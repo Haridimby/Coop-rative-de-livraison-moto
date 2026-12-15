@@ -12,8 +12,5 @@ span{display:block;color:#b00}
 </style>
 </head>
 <body>
-<?php if (!empty($_SESSION['user'])): ?>
-<p style="text-align:right">Connecté : <?= htmlspecialchars($_SESSION['user']) ?> — <a href="/logout">Déconnexion</a></p>
-<?php endif; ?>
 <?= $content ?></body>
 </html>
