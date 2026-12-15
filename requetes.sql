@@ -81,4 +81,18 @@ GROUP BY
     m.num_moto
 ORDER BY
     m.num_moto;
-    
+
+-- ==========================================================================
+-- == 3. Total du montant bénéfice par jour ==
+-- ==========================================================================
+SELECT
+    DATE(debut_date) AS jour,
+    SUM(recette_livraison),
+    SUM(montant_carburant),
+    SUM(recette_livraison - montant_carburant) AS montant_benefice_par_jour
+FROM
+    tournees
+GROUP BY
+    DATE(debut_date)
+ORDER BY
+    jour;
