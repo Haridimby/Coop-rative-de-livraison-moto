@@ -66,3 +66,19 @@ FROM
 ORDER BY
     jour,
     m.num_moto;
+
+-- ==========================================================================
+-- == Total du montant bénéfice par moto, avec bénéfice = recette − carburant
+-- ==========================================================================
+SELECT
+    m.num_moto,
+    SUM(t.recette_livraison - t.montant_carburant) AS benefice_par_moto
+FROM
+    motos m
+    JOIN tournees t ON m.id_moto = t.id_moto
+GROUP BY
+    m.id_moto,
+    m.num_moto
+ORDER BY
+    m.num_moto;
+    
