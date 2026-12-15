@@ -96,7 +96,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [x] | 1.a Colonne « kilomètres effectués » | ETU004910 | Fait | Aller-retour = distance dépôt-zone × 2 |
 | [x] | 1.b Colonne « montant recette » | ETU004910 | Fait | |
 | [x] | 1.c Colonne « montant carburant » | ETU004910 | Fait | |
-| [ ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant | | À faire | |
+| [x] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant | ETU004910 | Fait | Les motos sans tournée sont affichées avec un bénéfice nul |
 | [ ] | 3. Total du montant bénéfice par jour | | À faire | |
 | [ ] | 4. Tournées les plus rentables par jour | | À faire | |
 

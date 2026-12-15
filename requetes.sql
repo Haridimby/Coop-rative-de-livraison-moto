@@ -18,19 +18,19 @@ JOIN distance_tournees dt ON dt.id_distance_tournees = t.id_distance_tournees
 ORDER BY DATE(t.debut_date), m.num_moto, t.debut_date, t.id_tournees;
 
 -- ==========================================================================
--- == Total du montant bénéfice par moto, avec bénéfice = recette − carburant
+-- 2. Total du bénéfice par moto = total recette − total carburant.
+-- Les motos sans tournée apparaissent avec un bénéfice de 0.
 -- ==========================================================================
 SELECT
-    m.num_moto,
-    SUM(t.recette_livraison - t.montant_carburant) AS benefice_par_moto
-FROM
-    motos m
-    JOIN tournees t ON m.id_moto = t.id_moto
-GROUP BY
     m.id_moto,
-    m.num_moto
-ORDER BY
-    m.num_moto;
+    m.num_moto,
+    COALESCE(SUM(t.recette_livraison), 0) AS total_recettes,
+    COALESCE(SUM(t.montant_carburant), 0) AS total_carburant,
+    COALESCE(SUM(t.recette_livraison - t.montant_carburant), 0) AS benefice_total
+FROM motos m
+LEFT JOIN tournees t ON t.id_moto = m.id_moto
+GROUP BY m.id_moto, m.num_moto
+ORDER BY m.num_moto;
 
 -- ==========================================================================
 -- == 3. Total du montant bénéfice par jour ==

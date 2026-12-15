@@ -55,6 +55,21 @@ class TourneeModel
         return $statement->fetchAll();
     }
 
+    public function getProfitByMoto(): array
+    {
+        return $this->db->query(
+            'SELECT m.id_moto,
+                m.num_moto,
+                COALESCE(SUM(t.recette_livraison), 0) AS total_recettes,
+                COALESCE(SUM(t.montant_carburant), 0) AS total_carburant,
+                COALESCE(SUM(t.recette_livraison - t.montant_carburant), 0) AS benefice_total
+            FROM motos m
+            LEFT JOIN tournees t ON t.id_moto = m.id_moto
+            GROUP BY m.id_moto, m.num_moto
+            ORDER BY m.num_moto'
+        )->fetchAll();
+    }
+
     public function create(
         int $idLivreur,
         int $idMoto,

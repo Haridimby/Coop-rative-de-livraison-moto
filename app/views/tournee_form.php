@@ -10,6 +10,7 @@ ob_start();
 ?>
 <h1>Saisir une tournée</h1>
 <p><a href="/tournees/journalieres">Voir le rapport journalier</a></p>
+<p><a href="/benefices/motos">Voir le bénéfice total par moto</a></p>
 <?php if (!empty($success)): ?>
   <p role="status"><?= htmlspecialchars($success, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>

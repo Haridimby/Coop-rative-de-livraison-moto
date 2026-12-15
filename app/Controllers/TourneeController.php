@@ -55,6 +55,23 @@ class TourneeController
         }
     }
 
+    public function profitByMoto(): void
+    {
+        try {
+            $report = (new TourneeModel(Flight::tourneeDb()))->getProfitByMoto();
+            Flight::render('benefice_par_moto', [
+                'report' => $report,
+                'databaseError' => null,
+            ]);
+        } catch (PDOException $exception) {
+            error_log('Profit by motorcycle report failed: ' . $exception->getMessage());
+            Flight::render('benefice_par_moto', [
+                'report' => [],
+                'databaseError' => 'Impossible de charger le bénéfice par moto. Vérifiez la connexion MySQL et les tables.',
+            ]);
+        }
+    }
+
     public function store(): void
     {
         $submitted = Flight::request()->data->getData();
