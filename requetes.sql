@@ -96,3 +96,26 @@ GROUP BY
     DATE(debut_date)
 ORDER BY
     jour;
+
+-- =======================================================
+-- ==== 4. Tournées les plus rentables par jour ======== 
+-- =======================================================
+SELECT
+    DATE(t.debut_date) AS jour,
+    t.id_tournees,
+    t.recette_livraison,
+    t.montant_carburant,
+    t.recette_livraison - t.montant_carburant AS benefice
+FROM
+    tournees t
+WHERE
+    t.recette_livraison - t.montant_carburant = (
+        SELECT
+            MAX(t2.recette_livraison - t2.montant_carburant)
+        FROM
+            tournees t2
+        WHERE
+            DATE(t2.debut_date) = DATE(t.debut_date)
+    )
+ORDER BY
+    jour;
