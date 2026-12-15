@@ -30,6 +30,31 @@ class TourneeModel
         ];
     }
 
+    public function getDailyReport(?string $date = null): array
+    {
+        $sql = 'SELECT DATE(t.debut_date) AS jour,
+                    m.num_moto,
+                    l.nom_livreur,
+                    dt.distance * 2 AS kilometres_effectues,
+                    t.recette_livraison,
+                    t.montant_carburant
+                FROM tournees t
+                INNER JOIN motos m ON m.id_moto = t.id_moto
+                INNER JOIN livreurs l ON l.id_livreur = t.id_livreur
+                INNER JOIN distance_tournees dt
+                    ON dt.id_distance_tournees = t.id_distance_tournees';
+
+        if ($date !== null) {
+            $sql .= ' WHERE DATE(t.debut_date) = ?';
+        }
+
+        $sql .= ' ORDER BY DATE(t.debut_date), m.num_moto, t.debut_date, t.id_tournees';
+        $statement = $this->db->prepare($sql);
+        $statement->execute($date === null ? [] : [$date]);
+
+        return $statement->fetchAll();
+    }
+
     public function create(
         int $idLivreur,
         int $idMoto,

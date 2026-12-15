@@ -23,6 +23,38 @@ class TourneeController
         );
     }
 
+    public function dailyReport(): void
+    {
+        $query = Flight::request()->query->getData();
+        $date = $query['date'] ?? '';
+        $date = is_scalar($date) ? (string) $date : '';
+        $errors = [];
+
+        if ($date !== '' && !$this->isValidDate($date)) {
+            $errors[] = 'Saisissez une date valide.';
+            $date = '';
+        }
+
+        try {
+            $report = (new TourneeModel(Flight::tourneeDb()))
+                ->getDailyReport($date === '' ? null : $date);
+            Flight::render('tournee_rapport_journalier', [
+                'date' => $date,
+                'report' => $report,
+                'errors' => $errors,
+                'databaseError' => null,
+            ]);
+        } catch (PDOException $exception) {
+            error_log('Daily tour report failed: ' . $exception->getMessage());
+            Flight::render('tournee_rapport_journalier', [
+                'date' => $date,
+                'report' => [],
+                'errors' => $errors,
+                'databaseError' => 'Impossible de charger le rapport journalier. Vérifiez la connexion MySQL et les tables.',
+            ]);
+        }
+    }
+
     public function store(): void
     {
         $submitted = Flight::request()->data->getData();
@@ -173,5 +205,11 @@ class TourneeController
         }
 
         return $dateTime;
+    }
+
+    private function isValidDate(string $value): bool
+    {
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+        return $date !== false && $date->format('Y-m-d') === $value;
     }
 }
